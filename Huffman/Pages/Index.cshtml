@@ -1,0 +1,722 @@
+﻿@page
+@model Huffman.Pages.IndexModel
+
+@{
+    ViewData["Title"] = "Huffman Studio";
+}
+
+<style>
+    /* Configuración general */
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background-color: #ffeaf3;
+        background-image: radial-gradient(circle, #D4B5D9 2px, transparent 3px), linear-gradient(90deg, transparent 49%, #E8C9DE 50%, transparent 51%), linear-gradient(0deg, transparent 49%, #E8C9DE 50%, transparent 51%);
+        background-size: 80px 80px;
+        background-position: 0 0, 0 0, 0 0;
+        font-family: 'Segoe UI', sans-serif;
+        color: #604653;
+    }
+
+    /* Contenedor principal */
+    .contenedor {
+        max-width: 1450px;
+        margin: auto;
+        padding: 25px;
+    }
+
+    /* Encabezado */
+    .encabezado {
+        background: #ded5ee;
+        padding: 25px 30px;
+        border-radius: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .encabezado::after {
+            content: "";
+            display: block;
+            position: absolute;
+            bottom: 0;
+            left: 30px;
+            width: 180px;
+            height: 3px;
+            background: linear-gradient(90deg, #B68ACB, #E9AFC5, transparent);
+            border-radius: 5px;
+        }
+
+        .encabezado h1 {
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: 2px;
+        }
+
+        .encabezado p {
+            margin: 5px 0 0;
+            color: #71677f;
+        }
+
+    .simbolo-circuito {
+        color: #A77BC2;
+        font-size: 32px;
+        margin-right: 8px;
+        text-shadow: 0 0 8px #DCC5EC;
+    }
+
+    /* Botones generales */
+    button {
+        border: none;
+        border-radius: 9px;
+        padding: 12px 20px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .btn-instrucciones {
+        background: #f3edf9;
+        color: #514365;
+    }
+
+        .btn-instrucciones:hover {
+            background: #EADCF5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px #BFA5D055;
+            transition: 0.3s;
+        }
+
+    /* Distribución de paneles */
+    .rejilla {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    /* Paneles */
+    .panel {
+        background: rgba(221, 201, 240, 0.72);
+        border: 1px solid #DCCBEF;
+        border-radius: 16px;
+        padding: 25px;
+        box-shadow: 0 4px 15px #DDAFC01A;
+        min-width: 0;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+        .panel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px #BFA5D055;
+        }
+
+        .panel h2 {
+            margin: 0 0 18px;
+            font-size: 18px;
+        }
+
+    /* Entrada de texto */
+    .entrada {
+        width: 100%;
+        min-height: 125px;
+        resize: vertical;
+        border: 1px solid #ded8e8;
+        border-radius: 9px;
+        padding: 14px;
+        font: inherit;
+        outline: none;
+    }
+
+        .entrada:focus {
+            border-color: #a994cc;
+        }
+
+        .entrada:focus,
+        .resultado textarea:focus {
+            border-color: #B68ACB;
+            box-shadow: 0 0 0 3px #DCCBEF66;
+            outline: none;
+            transition: 0.3s;
+        }
+
+    /* Acciones */
+    .acciones {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+        flex-wrap: wrap;
+    }
+
+    .btn-Ejecutar {
+        background: #cbdff5;
+        color: #344c68;
+    }
+
+    .btn-limpiar {
+        background: #f3dce7;
+        color: #694457;
+    }
+
+    .btn-Ejecutar,
+    .btn-limpiar {
+        transition: all 0.3s ease;
+    }
+
+        .btn-Ejecutar:hover {
+            background: #DDB9E9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px #BFA5D055;
+        }
+
+        .btn-limpiar:hover {
+            background: #EADCF5;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px #BFA5D055;
+        }
+
+    /* Tablas */
+    .tabla {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+    }
+
+        .tabla th {
+            background: #e6d6e7;
+            padding: 12px;
+            border-bottom: 2px solid #DCCBEF;
+            letter-spacing: 0.5px;
+            font-size: 13px;
+        }
+
+        .tabla td {
+            padding: 12px;
+            border-bottom: 1px solid #eeeaf2;
+            transition: background 0.2s;
+        }
+
+        .tabla tr:hover td {
+            background: #FFF3F8;
+        }
+
+    /* Árbol de Huffman */
+    .area-arbol {
+        min-height: 260px;
+        max-height: 450px;
+        width: 100%;
+        overflow: auto;
+        border: 1px dashed #d8cfe5;
+        border-radius: 10px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-start;
+        color: #aaa0b7;
+        text-align: center;
+        background-image: radial-gradient(circle, #DCCBEF 1px, transparent 1px);
+        background-size: 22px 22px;
+        padding: 15px;
+        position: relative;
+    }
+
+    .nodo-contenedor {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 12px;
+        width: max-content;
+        min-width: max-content;
+    }
+
+    .nodo {
+        min-width: 42px;
+        height: 42px;
+        padding: 8px;
+        border-radius: 50%;
+        background: #ded5ee;
+        border: 2px solid #b68acb;
+        color: #604653;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+    }
+
+    .nodo-hijos {
+        display: flex;
+        justify-content: center;
+        gap: 35px;
+        padding-top: 30px;
+    }
+
+    .rama {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        padding-top: 0;
+        gap: 0;
+        color: #956a9d;
+        font-weight: bold;
+    }
+
+    /* Líneas del árbol */
+    .arbol-lineas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .area-arbol > .nodo-contenedor {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Resultado */
+    .resultado {
+        margin-top: 20px;
+    }
+
+        .resultado textarea {
+            width: 100%;
+            min-height: 100px;
+            resize: vertical;
+            border: 1px solid #ded8e8;
+            border-radius: 9px;
+            padding: 12px;
+            font: 15px Consolas, monospace;
+            background: rgba(255, 250, 255, 0.8);
+        }
+
+    /* Panel de instrucciones */
+    .panel-instrucciones {
+        background: #eee6f7;
+        border: 1px solid #d6c2e8;
+        border-radius: 15px;
+        padding: 20px;
+        margin-top: 25px;
+        color: #604b70;
+    }
+
+        .panel-instrucciones h3 {
+            color: #805b98;
+            margin-bottom: 12px;
+        }
+
+        .panel-instrucciones ol {
+            padding-left: 22px;
+            line-height: 1.9;
+        }
+
+    /* Diseño adaptable */
+    @@media (max-width: 750px) {
+        .rejilla {
+            grid-template-columns: 1fr;
+        }
+
+        .subtitulo {
+            letter-spacing: 1px;
+            font-size: 13px;
+            color: #A47D90;
+            margin-top: 8px;
+        }
+
+        .contenedor {
+            padding: 12px;
+        }
+
+        .encabezado h1 {
+            font-size: 23px;
+        }
+
+        .titulo-panel {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icono-panel {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: #F8DDEB;
+            color: #956A9D;
+            font-size: 20px;
+        }
+    }
+</style>
+
+<div class="contenedor">
+
+    <!-- Encabezado -->
+    <header class="encabezado">
+        <div>
+            <h1><span class="simbolo-circuito">⌬</span> HUFFMAN STUDIO</h1>
+            <p class="subtitulo">"Existen 10 tipos de personas en el mundo: los que saben binario y los que no".</p>
+        </div>
+
+        <button type="button" id="btnInstrucciones" class="btn-instrucciones">
+            Instrucciones
+        </button>
+    </header>
+
+    <!-- Panel de instrucciones -->
+    <div id="panelInstrucciones" class="panel panel-instrucciones" style="display: none;">
+        <h3>Instrucciones de uso</h3>
+        <ol>
+            <li>Escribe una palabra, frase o texto en el cuadro de entrada.</li>
+            <li>Presiona el botón Ejecutar para iniciar el proceso.</li>
+            <li>Observa la tabla de frecuencias de los caracteres.</li>
+            <li>Consulta el árbol de Huffman generado automáticamente.</li>
+            <li>Revisa los códigos binarios asignados a cada carácter.</li>
+            <li>Observa el texto codificado y los resultados de compresión.</li>
+            <li>Presiona Limpiar para ingresar un texto nuevo.</li>
+        </ol>
+    </div>
+
+    <!-- Entrada de texto -->
+    <section class="panel">
+        <h2 class="titulo-panel">
+            <span class="icono-panel">✎</span>
+            Entrada de texto
+        </h2>
+
+        <form method="post">
+            <textarea asp-for="TextoEntrada"
+                      id="textoEntrada"
+                      class="entrada"
+                      placeholder="Escribe una palabra o frase..."></textarea>
+
+            <div class="acciones">
+                <button type="submit" class="btn-Ejecutar">Ejecutar</button>
+                <button type="button" id="btnLimpiar" class="btn-limpiar">Limpiar</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Tabla de frecuencias -->
+    <section class="panel">
+        <h2 class="titulo-panel">
+            <span class="icono-panel">▥</span>
+            Tabla de frecuencias
+        </h2>
+
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Carácter</th>
+                    <th>Valor ASCII</th>
+                    <th>Frecuencia</th>
+                </tr>
+            </thead>
+
+            <tbody id="tablaFrecuencias">
+                @if (Model.Frecuencias.Count == 0)
+                {
+                    <tr>
+                        <td colspan="3">Sin datos todavía</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var elemento in Model.Frecuencias)
+                    {
+                        <tr>
+                            <td>@(elemento.Key == ' ' ? "Espacio" : elemento.Key.ToString())</td>
+                            <td>@(elemento.Key <= 127 ? (int)elemento.Key + " (ASCII)" : (int)elemento.Key + " (Unicode)")</td>
+                            <td>@elemento.Value</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Árbol de Huffman -->
+    <section class="panel">
+        <h2 class="titulo-panel">
+            <span class="icono-panel">♧</span>
+            Árbol de Huffman
+        </h2>
+
+        <div class="area-arbol">
+            @if (Model.Raiz != null)
+            {
+                <partial name="_NodoArbol" model="Model.Raiz" />
+            }
+            else
+            {
+                <p>El árbol aparecerá aquí</p>
+            }
+        </div>
+    </section>
+
+    <!-- Códigos binarios -->
+    <section class="panel">
+        <h2 class="titulo-panel">
+            <span class="icono-panel">01</span>
+            Códigos binarios
+        </h2>
+
+        <table class="tabla">
+            <thead>
+                <tr>
+                    <th>Carácter</th>
+                    <th>Frecuencia</th>
+                    <th>Código binario</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model.Codigos.Count == 0)
+                {
+                    <tr>
+                        <td colspan="3">Sin datos todavía</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var elemento in Model.Codigos.OrderBy(x => Model.Frecuencias.First(f => f.Key == x.Key).Value).ThenBy(x => x.Key))
+                    {
+                        <tr>
+                            <td>@(elemento.Key == ' ' ? "Espacio" : elemento.Key.ToString())</td>
+                            <td>@Model.Frecuencias.First(x => x.Key == elemento.Key).Value</td>
+                            <td>@elemento.Value</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Eficiencia de compresión -->
+    <section class="panel resultado">
+        <section class="panel resultado">
+            <h2>Eficiencia de compresión</h2>
+
+            <p>Bits originales: @Model.BitsOriginales</p>
+
+            <p>Bits comprimidos: @Model.BitsComprimidos</p>
+
+            <p>
+                Reducción:
+                @Model.PorcentajeReduccion.ToString("F2") %
+            </p>
+        </section>
+
+        <!-- Texto codificado -->
+        <h2 class="titulo-panel">
+            <span class="icono-panel">⌘</span>
+            Texto codificado
+        </h2>
+
+        <textarea asp-for="TextoCodificado"
+                  readonly
+                  placeholder="El resultado binario aparecerá aquí..."></textarea>
+    </section>
+
+</div>
+
+<script>
+
+    // Elementos de la página
+    const btnLimpiar = document.getElementById("btnLimpiar");
+    const btnInstrucciones = document.getElementById("btnInstrucciones");
+    const panelInstrucciones = document.getElementById("panelInstrucciones");
+
+
+    // Función para limpiar el contenido
+    if (btnLimpiar) {
+        btnLimpiar.addEventListener("click", function () {
+            window.location.href = window.location.pathname;
+        });
+    }
+
+
+    // Función para mostrar u ocultar las instrucciones
+    if (btnInstrucciones && panelInstrucciones) {
+        btnInstrucciones.addEventListener("click", function () {
+
+            if (panelInstrucciones.style.display === "none") {
+                panelInstrucciones.style.display = "block";
+            } else {
+                panelInstrucciones.style.display = "none";
+            }
+
+        });
+    }
+
+
+    // Dibujar las conexiones del árbol de Huffman
+    function dibujarArbol() {
+
+        const area = document.querySelector(".area-arbol");
+
+        if (!(area instanceof HTMLElement)) return;
+
+        const raiz = area.querySelector(":scope > .nodo-contenedor");
+
+        if (!(raiz instanceof HTMLElement)) return;
+
+
+        // Eliminar las líneas anteriores
+        const anterior = area.querySelector(".arbol-lineas");
+
+        if (anterior) {
+            anterior.remove();
+        }
+
+
+        // Crear el espacio SVG
+        const espacioSVG = "http://www.w3.org/2000/svg";
+
+        const svg = document.createElementNS(espacioSVG, "svg");
+
+        svg.classList.add("arbol-lineas");
+
+        const ancho = Math.max(area.scrollWidth, area.clientWidth);
+        const alto = Math.max(area.scrollHeight, area.clientHeight);
+
+        svg.setAttribute("width", String(ancho));
+        svg.setAttribute("height", String(alto));
+
+        area.prepend(svg);
+
+        const areaRect = area.getBoundingClientRect();
+
+
+        // Recorrer todos los nodos
+        const contenedores = [
+            raiz,
+            ...raiz.querySelectorAll(".nodo-contenedor")
+        ];
+
+        for (const contenedor of contenedores) {
+
+            let nodoPadre = null;
+            let grupoHijos = null;
+
+
+            // Identificar el nodo padre y sus hijos
+            for (const hijo of contenedor.children) {
+
+                if (hijo.classList.contains("nodo")) {
+                    nodoPadre = hijo;
+                }
+
+                if (hijo.classList.contains("nodo-hijos")) {
+                    grupoHijos = hijo;
+                }
+
+            }
+
+            if (!nodoPadre || !grupoHijos) continue;
+
+            const rectPadre = nodoPadre.getBoundingClientRect();
+
+            const inicio = {
+                x: rectPadre.left - areaRect.left + area.scrollLeft + rectPadre.width / 2,
+                y: rectPadre.bottom - areaRect.top + area.scrollTop
+            };
+
+            let numeroRama = 0;
+
+
+            // Recorrer las ramas del árbol
+            for (const rama of grupoHijos.children) {
+
+                let hijo = null;
+
+                for (const elemento of rama.children) {
+
+                    if (elemento.classList.contains("nodo-contenedor")) {
+                        hijo = elemento;
+                        break;
+                    }
+
+                }
+
+                if (!hijo) continue;
+
+                let nodoHijo = null;
+
+                for (const elemento of hijo.children) {
+
+                    if (elemento.classList.contains("nodo")) {
+                        nodoHijo = elemento;
+                        break;
+                    }
+
+                }
+
+                if (!nodoHijo) continue;
+
+                const rectHijo = nodoHijo.getBoundingClientRect();
+
+                const fin = {
+                    x: rectHijo.left - areaRect.left + area.scrollLeft + rectHijo.width / 2,
+                    y: rectHijo.top - areaRect.top + area.scrollTop
+                };
+
+
+                // Dibujar línea
+                const linea = document.createElementNS(espacioSVG, "line");
+
+                linea.setAttribute("x1", String(inicio.x));
+                linea.setAttribute("y1", String(inicio.y));
+                linea.setAttribute("x2", String(fin.x));
+                linea.setAttribute("y2", String(fin.y));
+
+                linea.setAttribute("stroke", "#b68acb");
+                linea.setAttribute("stroke-width", "2");
+                linea.setAttribute("stroke-linecap", "round");
+
+                svg.appendChild(linea);
+
+
+                // Agregar etiqueta 0 o 1
+                const etiqueta = document.createElementNS(espacioSVG, "text");
+
+                const bit = rama.getAttribute("data-bit") || (numeroRama === 0 ? "0" : "1");
+
+                const medioX = (inicio.x + fin.x) / 2;
+                const medioY = (inicio.y + fin.y) / 2;
+
+                etiqueta.setAttribute("x", String(medioX + (bit === "0" ? -10 : 10)));
+                etiqueta.setAttribute("y", String(medioY - 5));
+                etiqueta.setAttribute("fill", "#956a9d");
+                etiqueta.setAttribute("font-size", "13");
+                etiqueta.setAttribute("font-weight", "bold");
+                etiqueta.setAttribute("text-anchor", "middle");
+
+                etiqueta.textContent = bit;
+
+                svg.appendChild(etiqueta);
+
+                numeroRama++;
+
+            }
+        }
+    }
+
+
+    // Dibujar cuando la página termine de acomodar los elementos
+    requestAnimationFrame(dibujarArbol);
+
+
+    // Redibujar el árbol cuando cambie el tamaño de la ventana
+    window.addEventListener("resize", dibujarArbol);
+
+</script>

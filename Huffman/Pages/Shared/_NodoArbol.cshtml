@@ -1,0 +1,37 @@
+﻿@model Huffman.Modelos.NodoHuffman
+
+<div class="nodo-contenedor">
+
+    <div class="nodo">
+        @if (Model.EsHoja())
+        {
+            <span>@(Model.Caracter == ' ' ? "Espacio" : Model.Caracter.ToString())</span>
+        }
+        else
+        {
+            <span>@Model.Frecuencia</span>
+        }
+    </div>
+
+    @if (!Model.EsHoja())
+    {
+        <div class="nodo-hijos">
+
+            @if (Model.Izquierdo != null)
+            {
+                <div class="rama" data-bit="0">
+                    <partial name="_NodoArbol" model="Model.Izquierdo" />
+                </div>
+            }
+
+            @if (Model.Derecho != null)
+            {
+                <div class="rama" data-bit="1">
+                    <partial name="_NodoArbol" model="Model.Derecho" />
+                </div>
+            }
+
+        </div>
+    }
+
+</div>
