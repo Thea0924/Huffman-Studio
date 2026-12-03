@@ -1,34 +1,31 @@
-﻿@page
+﻿@* Esta página Razor usa IndexModel para recibir y mostrar los datos del sistema Huffman. *@
+@page
 @model Huffman.Pages.IndexModel
-
+@* Establece el título que se mostrará en la pestaña y el diseño de la página. *@
 @{
     ViewData["Title"] = "Huffman Studio";
 }
-
+@*Hace que las cajas respeten su tamaño. *@
 <style>
-    /* Configuración general */
     * {
         box-sizing: border-box;
     }
-
+    /* Da color y diseño al fondo, y define la letra y el color del texto. */
     body {
         margin: 0;
         background-color: #ffeaf3;
         background-image: radial-gradient(circle, #D4B5D9 2px, transparent 3px), linear-gradient(90deg, transparent 49%, #E8C9DE 50%, transparent 51%), linear-gradient(0deg, transparent 49%, #E8C9DE 50%, transparent 51%);
         background-size: 80px 80px;
-        background-position: 0 0, 0 0, 0 0;
         font-family: 'Segoe UI', sans-serif;
         color: #604653;
     }
-
-    /* Contenedor principal */
+    /* Limita el ancho del contenedor, lo centra y le agrega espacio interior. */
     .contenedor {
         max-width: 1450px;
         margin: auto;
         padding: 25px;
     }
-
-    /* Encabezado */
+    /* Acomoda el título y el botón juntos; si no caben, los pasa a otra línea. */
     .encabezado {
         background: #ded5ee;
         padding: 25px 30px;
@@ -42,10 +39,9 @@
         position: relative;
         overflow: hidden;
     }
-
+    /* Agrega una línea decorativa degradada en la parte inferior del encabezado. */
         .encabezado::after {
             content: "";
-            display: block;
             position: absolute;
             bottom: 0;
             left: 30px;
@@ -54,26 +50,25 @@
             background: linear-gradient(90deg, #B68ACB, #E9AFC5, transparent);
             border-radius: 5px;
         }
-
+        /* Ajusta el tamaño y el espacio entre las letras del título. */
         .encabezado h1 {
             margin: 0;
             font-size: 28px;
             letter-spacing: 2px;
         }
-
+        /* Separa un poco el texto del título y le da color. */
         .encabezado p {
             margin: 5px 0 0;
             color: #71677f;
         }
-
+    /* Da color, tamaño y brillo al símbolo del encabezado. */
     .simbolo-circuito {
         color: #A77BC2;
         font-size: 32px;
         margin-right: 8px;
         text-shadow: 0 0 8px #DCC5EC;
     }
-
-    /* Botones generales */
+    /* Da estilo a los botones y muestra una mano al pasar sobre ellos. */
     button {
         border: none;
         border-radius: 9px;
@@ -82,27 +77,25 @@
         font-weight: 600;
         font-size: 14px;
     }
-
+    /* Define los colores del botón de instrucciones. */
     .btn-instrucciones {
         background: #f3edf9;
         color: #514365;
     }
-
+        /* Cambia el aspecto del botón cuando el cursor pasa sobre él. */
         .btn-instrucciones:hover {
             background: #EADCF5;
             transform: translateY(-2px);
             box-shadow: 0 4px 10px #BFA5D055;
             transition: 0.3s;
         }
-
-    /* Distribución de paneles */
+    /* Organiza los paneles en dos columnas con espacio entre ellas. */
     .rejilla {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 20px;
     }
-
-    /* Paneles */
+    /* Da estilo a los paneles con color, borde redondeado y sombra. */
     .panel {
         background: rgba(221, 201, 240, 0.72);
         border: 1px solid #DCCBEF;
@@ -112,18 +105,17 @@
         min-width: 0;
         transition: transform 0.3s, box-shadow 0.3s;
     }
-
+    /* Eleva un poco el panel y aumenta su sombra al pasar el cursor. */
         .panel:hover {
             transform: translateY(-3px);
             box-shadow: 0 8px 20px #BFA5D055;
         }
-
+    /* Ajusta el tamaño y el espacio de los títulos de los paneles. */
         .panel h2 {
             margin: 0 0 18px;
             font-size: 18px;
         }
-
-    /* Entrada de texto */
+    /* Da tamaño y estilo al cuadro donde se escribe el texto. */
     .entrada {
         width: 100%;
         min-height: 125px;
@@ -134,11 +126,7 @@
         font: inherit;
         outline: none;
     }
-
-        .entrada:focus {
-            border-color: #a994cc;
-        }
-
+    /* Resalta el cuadro de entrada y el área de resultados cuando están activos. */
         .entrada:focus,
         .resultado textarea:focus {
             border-color: #B68ACB;
@@ -146,49 +134,42 @@
             outline: none;
             transition: 0.3s;
         }
-
-    /* Acciones */
+    /* Acomoda los botones en fila, con espacio entre ellos; si no caben, los pasa a otra línea. */
     .acciones {
         display: flex;
         gap: 10px;
         margin-top: 15px;
         flex-wrap: wrap;
     }
-
+    /* Define el color de fondo y del texto del botón Ejecutar. */
     .btn-Ejecutar {
         background: #cbdff5;
         color: #344c68;
     }
-
+    /* Define el color de fondo y del texto del botón Limpiar. */
     .btn-limpiar {
         background: #f3dce7;
         color: #694457;
     }
-
+    /* Hace que los cambios de estilo de ambos botones sean suaves. */
     .btn-Ejecutar,
     .btn-limpiar {
         transition: all 0.3s ease;
     }
-
-        .btn-Ejecutar:hover {
-            background: #DDB9E9;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px #BFA5D055;
-        }
-
+        /* Eleva y resalta los botones Ejecutar y Limpiar al pasar el cursor. */
+        .btn-Ejecutar:hover,
         .btn-limpiar:hover {
             background: #EADCF5;
             transform: translateY(-2px);
             box-shadow: 0 4px 10px #BFA5D055;
         }
-
-    /* Tablas */
+    /* Hace que las tablas ocupen todo el ancho y alinea el texto a la izquierda. */
     .tabla {
         width: 100%;
         border-collapse: collapse;
         text-align: left;
     }
-
+        /* Hace que las tablas ocupen todo el ancho y alinea el texto a la izquierda. */
         .tabla th {
             background: #e6d6e7;
             padding: 12px;
@@ -196,18 +177,18 @@
             letter-spacing: 0.5px;
             font-size: 13px;
         }
-
+        /* Da formato a las celdas con datos: agrega espacio, una línea inferior y un cambio de fondo suave. */
         .tabla td {
             padding: 12px;
             border-bottom: 1px solid #eeeaf2;
             transition: background 0.2s;
         }
-
+        /* Cambia el fondo de las celdas cuando pasas el cursor sobre una fila. */
         .tabla tr:hover td {
             background: #FFF3F8;
         }
-
-    /* Árbol de Huffman */
+    /* Define el espacio donde se muestra el árbol.
+       Permite desplazarse si no cabe y agrega un fondo punteado. */
     .area-arbol {
         min-height: 260px;
         max-height: 450px;
@@ -225,7 +206,7 @@
         padding: 15px;
         position: relative;
     }
-
+    /* Centra cada nodo y sus hijos, y ajusta el ancho a su contenido. */
     .nodo-contenedor {
         display: flex;
         flex-direction: column;
@@ -234,7 +215,7 @@
         width: max-content;
         min-width: max-content;
     }
-
+    /* Da forma circular y centra el carácter o peso dentro de cada nodo. */
     .nodo {
         min-width: 42px;
         height: 42px;
@@ -248,14 +229,14 @@
         align-items: center;
         font-weight: bold;
     }
-
+    /* Coloca los nodos hijos en fila y deja espacio debajo del nodo padre. */
     .nodo-hijos {
         display: flex;
         justify-content: center;
         gap: 35px;
         padding-top: 30px;
     }
-
+    /* Organiza cada rama y da estilo al número 0 o 1 que la identifica. */
     .rama {
         display: flex;
         flex-direction: column;
@@ -266,8 +247,7 @@
         color: #956a9d;
         font-weight: bold;
     }
-
-    /* Líneas del árbol */
+    /* Coloca las líneas del árbol detrás de los nodos y evita que bloqueen clics. */
     .arbol-lineas {
         position: absolute;
         top: 0;
@@ -275,17 +255,17 @@
         pointer-events: none;
         z-index: 0;
     }
-
+    /* Mantiene el nodo raíz delante de las líneas del árbol. */
     .area-arbol > .nodo-contenedor {
         position: relative;
         z-index: 1;
     }
-
-    /* Resultado */
+    /* Deja espacio encima de la sección de resultados. */
     .resultado {
         margin-top: 20px;
     }
-
+        /* Da estilo al cuadro del resultado codificado: ocupa todo el ancho,
+       tiene una altura mínima y permite cambiar su tamaño verticalmente. */
         .resultado textarea {
             width: 100%;
             min-height: 100px;
@@ -296,8 +276,7 @@
             font: 15px Consolas, monospace;
             background: rgba(255, 250, 255, 0.8);
         }
-
-    /* Panel de instrucciones */
+    /* Da estilo al panel de instrucciones: fondo, borde, espacio interior y color del texto. */
     .panel-instrucciones {
         background: #eee6f7;
         border: 1px solid #d6c2e8;
@@ -306,44 +285,43 @@
         margin-top: 25px;
         color: #604b70;
     }
-
+        /* Cambia el color del título de instrucciones y deja espacio debajo. */
         .panel-instrucciones h3 {
             color: #805b98;
             margin-bottom: 12px;
         }
-
+        /* Ajusta la sangría de la lista y el espacio entre sus instrucciones. */
         .panel-instrucciones ol {
             padding-left: 22px;
             line-height: 1.9;
         }
-
-    /* Diseño adaptable */
+    /* En pantallas pequeñas, muestra los paneles en una sola columna. */
     @@media (max-width: 750px) {
         .rejilla {
             grid-template-columns: 1fr;
         }
-
+        /* Ajusta el tamaño, el color y el espacio del subtítulo en pantallas pequeñas. */
         .subtitulo {
             letter-spacing: 1px;
             font-size: 13px;
             color: #A47D90;
             margin-top: 8px;
         }
-
+        /* Reduce el espacio interior del contenedor en pantallas pequeñas. */
         .contenedor {
             padding: 12px;
         }
-
+        /* Reduce el tamaño del título en pantallas pequeñas. */
         .encabezado h1 {
             font-size: 23px;
         }
-
+        /* Alinea el ícono y el título del panel, dejando espacio entre ambos. */
         .titulo-panel {
             display: flex;
             align-items: center;
             gap: 10px;
         }
-
+        /* Da tamaño y estilo al cuadro del ícono dentro del título del panel. */
         .icono-panel {
             width: 32px;
             height: 32px;
@@ -360,7 +338,7 @@
 
 <div class="contenedor">
 
-    <!-- Encabezado -->
+    @* Encabezado *@
     <header class="encabezado">
         <div>
             <h1><span class="simbolo-circuito">⌬</span> HUFFMAN STUDIO</h1>
@@ -372,7 +350,7 @@
         </button>
     </header>
 
-    <!-- Panel de instrucciones -->
+    @* Panel de instrucciones *@
     <div id="panelInstrucciones" class="panel panel-instrucciones" style="display: none;">
         <h3>Instrucciones de uso</h3>
         <ol>
@@ -386,18 +364,20 @@
         </ol>
     </div>
 
-    <!-- Entrada de texto -->
+    @* Entrada de texto *@
     <section class="panel">
         <h2 class="titulo-panel">
             <span class="icono-panel">✎</span>
             Entrada de texto
         </h2>
-
+        @* Formulario para escribir el texto, mostrar errores y ejecutar o limpiar. *@
         <form method="post">
             <textarea asp-for="TextoEntrada"
                       id="textoEntrada"
                       class="entrada"
                       placeholder="Escribe una palabra o frase..."></textarea>
+
+            <span asp-validation-for="TextoEntrada" class="text-danger"></span>
 
             <div class="acciones">
                 <button type="submit" class="btn-Ejecutar">Ejecutar</button>
@@ -406,7 +386,7 @@
         </form>
     </section>
 
-    <!-- Tabla de frecuencias -->
+    @*Tabla de frecuencias *@
     <section class="panel">
         <h2 class="titulo-panel">
             <span class="icono-panel">▥</span>
@@ -417,12 +397,13 @@
             <thead>
                 <tr>
                     <th>Carácter</th>
-                    <th>Valor ASCII</th>
+                    <th>Valor</th>
                     <th>Frecuencia</th>
                 </tr>
             </thead>
-
+            @* Muestra cada carácter y su valor; si no hay datos, indica que la tabla está vacía. *@
             <tbody id="tablaFrecuencias">
+                @* Si no hay frecuencias, muestra un aviso; si las hay, recorre y muestra cada carácter, su valor y su frecuencia. *@
                 @if (Model.Frecuencias.Count == 0)
                 {
                     <tr>
@@ -431,11 +412,12 @@
                 }
                 else
                 {
+                    @* Recorre las frecuencias y muestra cada carácter, su valor y cuántas veces aparece. *@
                     @foreach (var elemento in Model.Frecuencias)
                     {
                         <tr>
-                            <td>@(elemento.Key == ' ' ? "Espacio" : elemento.Key.ToString())</td>
-                            <td>@(elemento.Key <= 127 ? (int)elemento.Key + " (ASCII)" : (int)elemento.Key + " (Unicode)")</td>
+                            <td>@(elemento.Key.Value == ' ' ? "Espacio" : elemento.Key.ToString())</td>
+                            <td>@Model.ObtenerValorCaracter(elemento.Key)</td>
                             <td>@elemento.Value</td>
                         </tr>
                     }
@@ -444,13 +426,13 @@
         </table>
     </section>
 
-    <!-- Árbol de Huffman -->
+    @* Árbol de Huffman *@
     <section class="panel">
         <h2 class="titulo-panel">
             <span class="icono-panel">♧</span>
             Árbol de Huffman
         </h2>
-
+        @* Muestra el árbol si ya se construyó; si no, indica dónde aparecerá. *@
         <div class="area-arbol">
             @if (Model.Raiz != null)
             {
@@ -463,7 +445,7 @@
         </div>
     </section>
 
-    <!-- Códigos binarios -->
+    @* Códigos binarios *@
     <section class="panel">
         <h2 class="titulo-panel">
             <span class="icono-panel">01</span>
@@ -478,9 +460,9 @@
                     <th>Código binario</th>
                 </tr>
             </thead>
-
-            <tbody>
-                @if (Model.Codigos.Count == 0)
+            <tbody> 
+                @* Si hay códigos, los ordena por frecuencia y valor del carácter, y muestra cada uno con su frecuencia y código binario. *@
+                @if (Model.Codigos.Count == 0) 
                 {
                     <tr>
                         <td colspan="3">Sin datos todavía</td>
@@ -488,10 +470,13 @@
                 }
                 else
                 {
-                    @foreach (var elemento in Model.Codigos.OrderBy(x => Model.Frecuencias.First(f => f.Key == x.Key).Value).ThenBy(x => x.Key))
+                    @* Ordena los caracteres por frecuencia y luego por su valor; muestra cada uno con su código binario. *@
+                    @foreach (var elemento in Model.Codigos
+                        .OrderBy(x => Model.Frecuencias.First(f => f.Key == x.Key).Value)
+                        .ThenBy(x => x.Key.Value))
                     {
                         <tr>
-                            <td>@(elemento.Key == ' ' ? "Espacio" : elemento.Key.ToString())</td>
+                            <td>@(elemento.Key.Value == ' ' ? "Espacio" : elemento.Key.ToString())</td>
                             <td>@Model.Frecuencias.First(x => x.Key == elemento.Key).Value</td>
                             <td>@elemento.Value</td>
                         </tr>
@@ -501,222 +486,151 @@
         </table>
     </section>
 
-    <!-- Eficiencia de compresión -->
+    @* Eficiencia de compresión *@
     <section class="panel resultado">
         <section class="panel resultado">
             <h2>Eficiencia de compresión</h2>
 
-            <p>Bits originales: @Model.BitsOriginales</p>
-
-            <p>Bits comprimidos: @Model.BitsComprimidos</p>
-
-            <p>
-                Reducción:
-                @Model.PorcentajeReduccion.ToString("F2") %
-            </p>
+            <p>Bits originales en UTF-8: @Model.BitsOriginales</p>
+            <p>Bits comprimidos con Huffman: @Model.BitsComprimidos</p>
+            <p>Reducción: @Model.PorcentajeReduccion.ToString("F2") %</p>
         </section>
 
-        <!-- Texto codificado -->
+        @* Texto codificado *@
         <h2 class="titulo-panel">
             <span class="icono-panel">⌘</span>
             Texto codificado
         </h2>
-
+        @* Muestra la secuencia binaria generada por Huffman en un cuadro de solo lectura. *@
         <textarea asp-for="TextoCodificado"
                   readonly
                   placeholder="El resultado binario aparecerá aquí..."></textarea>
     </section>
-
 </div>
-
+@* Obtiene los botones y el panel para usarlos con JavaScript. *@
 <script>
-
-    // Elementos de la página
     const btnLimpiar = document.getElementById("btnLimpiar");
     const btnInstrucciones = document.getElementById("btnInstrucciones");
     const panelInstrucciones = document.getElementById("panelInstrucciones");
-
-
-    // Función para limpiar el contenido
+    // Agrega un evento al botón Limpiar para recargar la página y borrar los datos.
     if (btnLimpiar) {
         btnLimpiar.addEventListener("click", function () {
             window.location.href = window.location.pathname;
         });
     }
-
-
-    // Función para mostrar u ocultar las instrucciones
+    // Al hacer clic en Instrucciones, muestra u oculta el panel.
     if (btnInstrucciones && panelInstrucciones) {
         btnInstrucciones.addEventListener("click", function () {
-
-            if (panelInstrucciones.style.display === "none") {
-                panelInstrucciones.style.display = "block";
-            } else {
-                panelInstrucciones.style.display = "none";
-            }
-
+            panelInstrucciones.style.display =
+                panelInstrucciones.style.display === "none" ? "block" : "none";
         });
     }
-
-
-    // Dibujar las conexiones del árbol de Huffman
+    // Busca el área del árbol donde se dibujarán las conexiones.
     function dibujarArbol() {
-
         const area = document.querySelector(".area-arbol");
-
+    //  Verifica que exista el área del árbol y busca su nodo raíz.
         if (!(area instanceof HTMLElement)) return;
 
         const raiz = area.querySelector(":scope > .nodo-contenedor");
-
+    //  Comprueba que exista la raíz y elimina las líneas anteriores del árbol.
         if (!(raiz instanceof HTMLElement)) return;
 
-
-        // Eliminar las líneas anteriores
         const anterior = area.querySelector(".arbol-lineas");
-
-        if (anterior) {
-            anterior.remove();
-        }
-
-
-        // Crear el espacio SVG
+        if (anterior) anterior.remove();
+    // Crea el elemento SVG que contendrá las líneas del árbol.
         const espacioSVG = "http://www.w3.org/2000/svg";
-
         const svg = document.createElementNS(espacioSVG, "svg");
-
         svg.classList.add("arbol-lineas");
-
+    //  Ajusta el tamaño del SVG al área del árbol.
         const ancho = Math.max(area.scrollWidth, area.clientWidth);
         const alto = Math.max(area.scrollHeight, area.clientHeight);
-
+    //  Establece el ancho y alto del SVG y lo agrega al área del árbol.
         svg.setAttribute("width", String(ancho));
         svg.setAttribute("height", String(alto));
-
         area.prepend(svg);
-
+    // Obtiene la posición del área y reúne todos los nodos del árbol.
         const areaRect = area.getBoundingClientRect();
-
-
-        // Recorrer todos los nodos
-        const contenedores = [
-            raiz,
-            ...raiz.querySelectorAll(".nodo-contenedor")
-        ];
-
+        const contenedores = [raiz, ...raiz.querySelectorAll(".nodo-contenedor")];
+    // Revisa cada contenedor para localizar su nodo y el grupo de hijos.
         for (const contenedor of contenedores) {
-
             let nodoPadre = null;
             let grupoHijos = null;
-
-
-            // Identificar el nodo padre y sus hijos
+    //  Recorre los hijos del contenedor para encontrar el nodo y el grupo de hijos.
             for (const hijo of contenedor.children) {
-
-                if (hijo.classList.contains("nodo")) {
-                    nodoPadre = hijo;
-                }
-
-                if (hijo.classList.contains("nodo-hijos")) {
-                    grupoHijos = hijo;
-                }
-
+                if (hijo.classList.contains("nodo")) nodoPadre = hijo;
+                if (hijo.classList.contains("nodo-hijos")) grupoHijos = hijo;
             }
-
+    //  Si no encuentra el nodo padre o el grupo de hijos, continúa con el siguiente contenedor.
             if (!nodoPadre || !grupoHijos) continue;
 
             const rectPadre = nodoPadre.getBoundingClientRect();
-
             const inicio = {
                 x: rectPadre.left - areaRect.left + area.scrollLeft + rectPadre.width / 2,
                 y: rectPadre.bottom - areaRect.top + area.scrollTop
             };
-
+    // Recorre las ramas del padre y prepara la búsqueda de cada nodo hijo.
             let numeroRama = 0;
 
-
-            // Recorrer las ramas del árbol
             for (const rama of grupoHijos.children) {
-
                 let hijo = null;
-
+    //  Busca el contenedor del nodo hijo dentro de la rama.
                 for (const elemento of rama.children) {
-
                     if (elemento.classList.contains("nodo-contenedor")) {
                         hijo = elemento;
                         break;
                     }
-
                 }
-
+    //  Si no encuentra el contenedor del hijo, continúa con la siguiente rama.
                 if (!hijo) continue;
 
                 let nodoHijo = null;
 
                 for (const elemento of hijo.children) {
-
                     if (elemento.classList.contains("nodo")) {
                         nodoHijo = elemento;
                         break;
                     }
-
                 }
-
+    //  Omite nodos inexistentes y calcula el punto donde termina la línea.
                 if (!nodoHijo) continue;
 
                 const rectHijo = nodoHijo.getBoundingClientRect();
-
                 const fin = {
                     x: rectHijo.left - areaRect.left + area.scrollLeft + rectHijo.width / 2,
                     y: rectHijo.top - areaRect.top + area.scrollTop
                 };
-
-
-                // Dibujar línea
+    //  Crea la línea SVG que conecta el nodo padre con el nodo hijo.
                 const linea = document.createElementNS(espacioSVG, "line");
-
                 linea.setAttribute("x1", String(inicio.x));
                 linea.setAttribute("y1", String(inicio.y));
                 linea.setAttribute("x2", String(fin.x));
                 linea.setAttribute("y2", String(fin.y));
-
                 linea.setAttribute("stroke", "#b68acb");
                 linea.setAttribute("stroke-width", "2");
                 linea.setAttribute("stroke-linecap", "round");
-
                 svg.appendChild(linea);
-
-
-                // Agregar etiqueta 0 o 1
+    // Crea la etiqueta de texto que indica si la rama es 0 o 1, y la posiciona cerca de la línea.
                 const etiqueta = document.createElementNS(espacioSVG, "text");
-
-                const bit = rama.getAttribute("data-bit") || (numeroRama === 0 ? "0" : "1");
-
+                const bit = rama.getAttribute("data-bit") ||
+                    (numeroRama === 0 ? "0" : "1");
+    //  Calcula el punto medio de la línea para colocar la etiqueta.
                 const medioX = (inicio.x + fin.x) / 2;
                 const medioY = (inicio.y + fin.y) / 2;
-
+    // Coloca y da estilo a la etiqueta 0 o 1, la agrega al dibujo y cuenta la rama.
                 etiqueta.setAttribute("x", String(medioX + (bit === "0" ? -10 : 10)));
                 etiqueta.setAttribute("y", String(medioY - 5));
                 etiqueta.setAttribute("fill", "#956a9d");
                 etiqueta.setAttribute("font-size", "13");
                 etiqueta.setAttribute("font-weight", "bold");
                 etiqueta.setAttribute("text-anchor", "middle");
-
                 etiqueta.textContent = bit;
-
                 svg.appendChild(etiqueta);
 
                 numeroRama++;
-
             }
         }
     }
-
-
-    // Dibujar cuando la página termine de acomodar los elementos
+    // Llama a la función dibujarArbol en el siguiente ciclo de animación y también cuando se redimensiona la ventana.
     requestAnimationFrame(dibujarArbol);
-
-
-    // Redibujar el árbol cuando cambie el tamaño de la ventana
     window.addEventListener("resize", dibujarArbol);
-
 </script>

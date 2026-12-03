@@ -1,11 +1,18 @@
-﻿@model Huffman.Modelos.NodoHuffman
+﻿@*
+    Este partial muestra un nodo del árbol de Huffman.
+    Si el nodo es una hoja, muestra su carácter.
+    Si tiene hijos, muestra su frecuencia y representa
+    la rama izquierda con 0 y la derecha con 1.
+    Se llama de nuevo para mostrar cada hijo.
+*@
+@model Huffman.Modelos.NodoHuffman
 
 <div class="nodo-contenedor">
 
     <div class="nodo">
         @if (Model.EsHoja())
         {
-            <span>@(Model.Caracter == ' ' ? "Espacio" : Model.Caracter.ToString())</span>
+            <span>@(Model.Caracter.Value == ' ' ? "Espacio" : Model.Caracter.ToString())</span>
         }
         else
         {

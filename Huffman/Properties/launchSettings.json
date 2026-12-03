@@ -21,3 +21,6 @@
     }
   }
 }
+// Este archivo configura las formas de iniciar la aplicación desde Visual Studio. Tiene un perfil HTTP y otro HTTPS,
+//cada uno con sus direcciones locales. También indica que se abra el navegador al iniciar y que la aplicación se
+// ejecute en modo de desarrollo. Estas opciones ayudan a probar el sitio en la computadora; no modifican el algoritmo de Huffman.
